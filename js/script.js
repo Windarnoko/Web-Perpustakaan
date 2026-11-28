@@ -11,6 +11,30 @@ const katalogKosong = document.querySelector('.katalog-kosong');
 const parameterPencarian = new URLSearchParams(window.location.search);
 const jenisAwal = parameterPencarian.get('jenis');
 let tipeAktif = 'semua';
+const rentangTahun = [
+  { nilai: '2020-2029', label: '2020 - 2029', min: 2020, max: 2029 },
+  { nilai: '2010-2019', label: '2010 - 2019', min: 2010, max: 2019 },
+  { nilai: '2000-2009', label: '2000 - 2009', min: 2000, max: 2009 },
+  { nilai: '1990-1999', label: '1990 - 1999', min: 1990, max: 1999 },
+  { nilai: '1920-1989', label: '1920 - 1989', min: 1920, max: 1989 },
+  { nilai: 'sebelum-1920', label: 'Sebelum 1920', min: 0, max: 1919 }
+];
+
+rentangTahun.forEach((rentang, index) => {
+  const opsi = document.createElement('option');
+  opsi.value = rentang.nilai;
+  opsi.textContent = rentang.label;
+  filterTahun.insertBefore(opsi, filterTahun.children[1 + index]);
+});
+
+function cocokRentangTahun(tahunKartu, nilaiFilter) {
+  if (nilaiFilter === 'semua') return true;
+  if (nilaiFilter === 'tidak-dicantumkan') return tahunKartu === 'tidak-dicantumkan';
+  const rentang = rentangTahun.find((r) => r.nilai === nilaiFilter);
+  if (!rentang || tahunKartu === 'tidak-dicantumkan') return false;
+  const tahun = Number(tahunKartu);
+  return tahun >= rentang.min && tahun <= rentang.max;
+}
 
 if (parameterPencarian.has('q')) {
   katalogQuery.value = parameterPencarian.get('q');
@@ -35,7 +59,7 @@ function buatKartuKatalog(idBuku, buku) {
   artikel.dataset.id = idBuku;
   artikel.dataset.tipe = 'buku';
   artikel.dataset.kategori = buku.kategori.toLocaleLowerCase('id');
-  artikel.dataset.tahun = 'tidak-dicantumkan';
+  artikel.dataset.tahun = buku.tahun ? String(buku.tahun) : 'tidak-dicantumkan';
   artikel.dataset.populer = String(Object.keys(window.dataBukuPerpustakaan).indexOf(idBuku) + 1);
   artikel.dataset.judul = buku.judul;
   artikel.dataset.pengarang = buku.pengarang;
@@ -67,7 +91,7 @@ function perbaruiKatalog() {
   const hasil = katalogItems.filter((item) => {
     const cocokTipe = tipeAktif === 'semua' || item.dataset.tipe === tipeAktif;
     const cocokKategori = filterKategori.value === 'semua' || item.dataset.kategori === filterKategori.value;
-    const cocokTahun = filterTahun.value === 'semua' || item.dataset.tahun === filterTahun.value;
+    const cocokTahun = cocokRentangTahun(item.dataset.tahun, filterTahun.value);
     const teksBuku = `${item.dataset.judul} ${item.dataset.pengarang}`.toLocaleLowerCase('id');
     return cocokTipe && cocokKategori && cocokTahun && teksBuku.includes(kataKunci);
   });
