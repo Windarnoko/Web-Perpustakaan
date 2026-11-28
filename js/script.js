@@ -12,7 +12,7 @@ const parameterPencarian = new URLSearchParams(window.location.search);
 const jenisAwal = parameterPencarian.get('jenis');
 let tipeAktif = 'semua';
 const rentangTahun = [
-  { nilai: '2020-2029', label: '2020 - 2029', min: 2020, max: 2029 },
+  { nilai: '2020-2029', label: '2020 - 2026', min: 2020, max: 2026 },
   { nilai: '2010-2019', label: '2010 - 2019', min: 2010, max: 2019 },
   { nilai: '2000-2009', label: '2000 - 2009', min: 2000, max: 2009 },
   { nilai: '1990-1999', label: '1990 - 1999', min: 1990, max: 1999 },
