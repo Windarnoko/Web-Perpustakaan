@@ -195,3 +195,43 @@ if (paginasi) {
 }
 
 perbaruiKatalog();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const q = new URLSearchParams(window.location.search).get("q");
+  const input = document.getElementById("katalog-query");
+  if (!q || !input) return;
+
+  input.value = q;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("katalog-query");
+  const form = document.querySelector(".katalog-form-cari");
+  const kartu = document.querySelectorAll(".item-katalog");
+  const jumlah = document.querySelector(".katalog-jumlah");
+  const kosong = document.querySelector(".katalog-kosong");
+
+  function cari() {
+    const kata = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let ada = 0;
+
+    kartu.forEach((k) => {
+      const teks = `${k.dataset.judul} ${k.dataset.pengarang} ${k.dataset.kategori}`.toLowerCase();
+      const cocok = kata.every((x) => teks.includes(x));
+      k.hidden = !cocok;
+      if (cocok) ada++;
+    });
+
+    jumlah.textContent = `${ada} hasil ditemukan`;
+    kosong.hidden = ada > 0;
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); cari(); });
+  input.addEventListener("input", cari);
+
+  const q = new URLSearchParams(window.location.search).get("q");
+  if (q) { input.value = q; }
+  cari();
+});

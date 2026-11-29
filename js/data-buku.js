@@ -76,7 +76,7 @@ window.dataBukuPerpustakaan = {
     judul: 'Sobotta: Kepala, Leher, dan Neuroanatomi',
     pengarang: 'Friedrich Paulsen & Jens Waschke',
     sampul: urlSampulBuku('cover08.webp'),
-    kategori: 'Pendidikan',
+    kategori: 'Kesehatan',
     jenis: 'Buku Cetak'
   },
   'sobotta-organ-interna': {
