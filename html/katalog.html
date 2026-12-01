@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/katalog.css">
   <script src="../js/page-transition.js" defer></script>
+  <script src="../js/menu-seluler.js" defer></script>
   <script src="../js/data-buku.js" defer></script>
   <script src="../js/koleksi-store.js" defer></script>
   <script src="../js/script.js" defer></script>
@@ -18,10 +19,13 @@
   <!-- Header dan navigasi -->
   <header class="header">
     <div class="header-isi">
+      <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navigasi-utama">
+        <span></span><span></span><span></span>
+      </button>
       <a href="../index.html" aria-label="Beranda Perpustakaan Kota Madiun">
         <img src="../image/logo.webp" alt="Logo Kota Madiun" class="logo">
       </a>
-      <nav class="menu" aria-label="Navigasi utama">
+      <nav class="menu" id="navigasi-utama" aria-label="Navigasi utama">
         <a href="../index.html">Beranda</a>
         <a href="koleksi.html">Koleksi</a>
         <a href="katalog.html" aria-current="page">Katalog</a>

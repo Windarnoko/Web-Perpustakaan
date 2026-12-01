@@ -29,6 +29,7 @@ img {
 .header {
   border-bottom: 1px solid #dddddd;
   padding: 15px 0;
+  background-color: #ffffff;
   view-transition-name: page-header;
 }
 
@@ -86,6 +87,10 @@ html.transisi-lintas-halaman main {
 .logo {
   height: 45px;
   flex-shrink: 0;
+}
+
+.menu-toggle {
+  display: none;
 }
 
 .menu {
@@ -188,6 +193,71 @@ html.transisi-lintas-halaman main {
 
   .akun {
     margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    position: relative;
+    z-index: 1000;
+  }
+
+  .header-isi {
+    position: relative;
+    flex-wrap: nowrap;
+    column-gap: 12px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #003366;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid #2b5797;
+    outline-offset: 2px;
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 20;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #d5e8ff;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 51, 102, 0.16);
+  }
+
+  .header-isi.menu-terbuka .menu {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 10px 12px;
   }
 }
 

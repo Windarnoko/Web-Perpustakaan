@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/beranda.css">
   <script src="js/page-transition.js" defer></script>
+  <script src="js/menu-seluler.js" defer></script>
   <script src="js/data-buku.js" defer></script>
   <script src="js/koleksi-store.js" defer></script>
   <script src="js/koleksi-ui.js" defer></script>
@@ -20,10 +21,13 @@
   <!-- header -->
   <header class="header">
     <div class="header-isi">
+      <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navigasi-utama">
+        <span></span><span></span><span></span>
+      </button>
       <!-- logo madiun -->
       <img src="image/logo.webp" alt="Logo Kota Madiun" class="logo">
        <!-- navigation -->
-      <nav class="menu">
+      <nav class="menu" id="navigasi-utama">
         <a href="#" aria-current="page">Beranda</a>
         <a href="html/koleksi.html">Koleksi</a>
         <a href="html/katalog.html">Katalog</a>
@@ -60,8 +64,23 @@
     </div>
 
     <div class="hero-kanan">
-      <!-- foto gedung -->
-      <img src="image/perpus.webp" alt="Gedung Perpustakaan">
+      <div class="foto-lokasi">
+        <img src="image/perpus.webp" alt="Gedung Perpustakaan">
+        <div class="pratinjau-peta" aria-hidden="true">
+          <iframe
+            src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s-7.6324515,111.5176162!6i16"
+            title="Pratinjau Google Maps Dinas Perpustakaan dan Kearsipan Kota Madiun"
+            loading="lazy"
+            tabindex="-1"></iframe>
+          <span>Jl. H. Agus Salim No.39<br>Pandean</span>
+        </div>
+        <a
+          class="tautan-lokasi"
+          href="https://maps.app.goo.gl/E3N6PZY4cPnVRf4y8"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Lihat lokasi Dinas Perpustakaan dan Kearsipan Kota Madiun di Google Maps"></a>
+      </div>
       <p>Jl. Pahlawan No. 28, Madiun</p>
     </div>
   </section>
