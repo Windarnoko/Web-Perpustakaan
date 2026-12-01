@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - Perpustakaan Kota Madiun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/profil.css">
+  <script src="../js/page-transition.js" defer></script>
+  <script src="../js/data-buku.js" defer></script>
+  <script src="../js/koleksi-store.js" defer></script>
+  <script src="../js/peminjaman-store.js" defer></script>
+  <script src="../js/profil-store.js" defer></script>
+  <script src="../js/profil.js" defer></script>
+</head>
+<body class="halaman-profil">
+  <!-- Header dan navigasi -->
+  <header class="header">
+    <div class="header-isi">
+      <a href="../index.html" aria-label="Beranda Perpustakaan Kota Madiun">
+        <img src="../image/logo.webp" alt="Logo Kota Madiun" class="logo">
+      </a>
+      <nav class="menu" aria-label="Navigasi utama">
+        <a href="../index.html">Beranda</a>
+        <a href="koleksi.html">Koleksi</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="layanan.html">Layanan</a>
+      </nav>
+      <a href="profil.html" class="akun" aria-label="Profil pengguna" aria-current="page" title="Profil pengguna">
+        <img src="../image/profil.webp" alt="Foto profil" class="foto-profil">
+      </a>
+    </div>
+  </header>
+
+  <main class="konten-profil">
+    <!-- Sampul dan identitas anggota -->
+    <div class="banner-profil" id="banner-profil" role="img" aria-label="Sampul profil"></div>
+
+    <section class="kepala-profil" aria-label="Identitas anggota">
+      <div class="foto-anggota">
+        <img src="../image/profil.webp" alt="Foto profil anggota" id="foto-anggota">
+      </div>
+
+      <div class="info-anggota">
+        <div class="baris-nama">
+          <h1 id="nama-anggota">Nama Anggota</h1>
+          <span class="lencana-anggota">Anggota</span>
+        </div>
+        <p class="nomor-anggota">No. Anggota: <span id="nomor-anggota">-</span></p>
+      </div>
+
+      <div class="aksi-profil">
+        <button class="tombol-profil" type="button" id="tombol-edit-profil">Edit Profil</button>
+        <button class="tombol-profil" type="button" id="tombol-kta">KTA Digital</button>
+      </div>
+    </section>
+
+    <!-- Ringkasan -->
+    <section class="statistik-profil" aria-label="Ringkasan aktivitas">
+      <a href="koleksi.html#koleksi-saya" class="item-statistik">
+        <strong id="jumlah-disimpan">0</strong>
+        <span>Disimpan</span>
+      </a>
+      <a href="koleksi.html#favorit" class="item-statistik">
+        <strong id="jumlah-favorit">0</strong>
+        <span>Favorit</span>
+      </a>
+      <a href="perpanjangan.html" class="item-statistik">
+        <strong id="jumlah-dipinjam">0</strong>
+        <span>Dipinjam</span>
+      </a>
+    </section>
+
+    <!-- Favorit -->
+    <section class="bagian-profil" id="favorit">
+      <div class="kepala-bagian">
+        <h2>Favorit</h2>
+        <a href="koleksi.html#favorit" class="lihat-semua" id="semua-favorit" hidden>Lihat Semua</a>
+      </div>
+      <div class="carousel-profil" id="carousel-favorit">
+        <div class="jalur-buku" id="daftar-favorit" aria-live="polite"></div>
+        <div class="titik-carousel" id="titik-favorit" hidden></div>
+      </div>
+      <p class="pesan-koleksi-kosong" id="pesan-favorit">Belum ada buku favorit. Tekan ikon hati pada buku untuk menambahkannya.</p>
+    </section>
+
+    <!-- Disimpan -->
+    <section class="bagian-profil" id="disimpan">
+      <div class="kepala-bagian">
+        <h2>Disimpan</h2>
+        <a href="koleksi.html#koleksi-saya" class="lihat-semua" id="semua-disimpan" hidden>Lihat Semua</a>
+      </div>
+      <div class="carousel-profil" id="carousel-disimpan">
+        <div class="jalur-buku" id="daftar-disimpan" aria-live="polite"></div>
+        <div class="titik-carousel" id="titik-disimpan" hidden></div>
+      </div>
+      <p class="pesan-koleksi-kosong" id="pesan-disimpan">Belum ada buku yang disimpan. Simpan buku ke koleksi buatanmu dari halaman detail buku.</p>
+    </section>
+
+    <p class="pesan-koleksi-error" id="pesan-profil-error" role="alert" hidden></p>
+  </main>
+
+  <!-- Dialog edit profil -->
+  <dialog class="dialog-koleksi" id="dialog-edit-profil" aria-labelledby="judul-edit-profil">
+    <form class="dialog-koleksi-isi form-profil" id="form-edit-profil" novalidate>
+      <div class="dialog-koleksi-header">
+        <div>
+          <h2 id="judul-edit-profil">Edit Profil</h2>
+          <p>Ubah nama, foto profil, dan gambar sampul sesuai keinginanmu.</p>
+        </div>
+        <button class="dialog-koleksi-tutup" type="button" data-tutup-dialog aria-label="Tutup">×</button>
+      </div>
+
+      <label for="input-nama">Nama anggota</label>
+      <input id="input-nama" name="nama" maxlength="40" autocomplete="name" required>
+
+      <label for="input-nomor">Nomor anggota</label>
+      <input id="input-nomor" name="nomor" maxlength="20" inputmode="text" placeholder="Contoh: 2026-0001">
+
+      <div class="kelompok-gambar">
+        <span class="label-gambar">Foto profil</span>
+        <div class="isi-kelompok-gambar">
+          <img class="pratinjau-foto" id="pratinjau-foto" src="../image/profil.webp" alt="Pratinjau foto profil">
+          <div class="tombol-gambar">
+            <label class="tombol-buat-baru tombol-berkas" for="input-foto">Pilih foto</label>
+            <input class="input-berkas" id="input-foto" type="file" accept="image/*">
+            <button class="tombol-buat-baru" type="button" id="hapus-foto">Hapus foto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kelompok-gambar">
+        <span class="label-gambar">Gambar sampul</span>
+        <div class="isi-kelompok-gambar">
+          <div class="pratinjau-banner" id="pratinjau-banner" role="img" aria-label="Pratinjau gambar sampul"></div>
+          <div class="tombol-gambar">
+            <label class="tombol-buat-baru tombol-berkas" for="input-banner">Pilih gambar</label>
+            <input class="input-berkas" id="input-banner" type="file" accept="image/*">
+            <button class="tombol-buat-baru" type="button" id="hapus-banner">Kembalikan bawaan</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="pesan-dialog-koleksi" id="pesan-edit-profil" role="status" hidden></p>
+
+      <div class="aksi-form-profil">
+        <button class="tombol-buat-baru" type="button" data-tutup-dialog>Batal</button>
+        <button class="tombol-simpan-baru" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog KTA digital -->
+  <dialog class="dialog-koleksi" id="dialog-kta" aria-labelledby="judul-kta">
+    <div class="dialog-koleksi-isi">
+      <div class="dialog-koleksi-header">
+        <div>
+          <h2 id="judul-kta">KTA Digital</h2>
+          <p>Kartu tanda anggota Perpustakaan Kota Madiun.</p>
+        </div>
+        <button class="dialog-koleksi-tutup" type="button" data-tutup-dialog aria-label="Tutup">×</button>
+      </div>
+
+      <div class="kartu-kta">
+        <div class="kepala-kta">
+          <img src="../image/logo.webp" alt="Logo Kota Madiun">
+        </div>
+        <div class="isi-kta">
+          <img class="foto-kta" id="foto-kta" src="../image/profil.webp" alt="Foto anggota">
+          <div>
+            <p class="nama-kta" id="nama-kta">Nama Anggota</p>
+            <p class="nomor-kta">No. Anggota<br><strong id="nomor-kta">-</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-isi">
+      <div class="footer-kolom lebar">
+        <h4>Tentang Kami</h4>
+        <p>Perpustakaan Kota Madiun menyediakan layanan informasi dan literasi yang memudahkan berbagai kalangan masyarakat untuk membaca, belajar, dan meminjam koleksi buku secara mudah.</p>
+      </div>
+      <div class="footer-kolom">
+        <h4>Hubungi Kami</h4>
+        <p>Kontak: +62 812 3456 7890</p>
+        <p>Email: perpustakaan@madiunkota.go.id</p>
+      </div>
+      <div class="footer-kolom">
+        <h4>Link Terkait</h4>
+        <div class="logo-footer">
+          <a href="https://www.madiunkota.go.id/" target="_blank" rel="noopener" title="Pemerintah Kota Madiun">
+            <img src="../image/link1.webp" alt="Pemerintah Kota Madiun">
+          </a>
+          <a href="https://disperpusip.jatimprov.go.id/" target="_blank" rel="noopener" title="Dinas Perpustakaan dan Kearsipan Provinsi Jawa Timur">
+            <img src="../image/link2.webp" alt="Dinas Perpustakaan dan Kearsipan Provinsi Jawa Timur">
+          </a>
+          <a href="https://perpusnas.go.id/berita/ikatan-pustakawan-indonesia-didorong-memiliki-peran-dalam-pengembangan-perpustakaan" target="_blank" rel="noopener" title="Perpustakaan Nasional">
+            <img src="../image/link3.webp" alt="Perpustakaan Nasional">
+          </a>
+          <a href="https://www.madiunkota.go.id/" target="_blank" rel="noopener" title="Kota Madiun">
+            <img src="../image/link4.webp" alt="Kota Madiun">
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">Copyright © 2026 Dinas Perpustakaan dan Kearsipan Kota Madiun</p>
+  </footer>
+</body>
+</html>
