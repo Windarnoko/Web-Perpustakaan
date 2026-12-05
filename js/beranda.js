@@ -4,7 +4,7 @@ const panahPopuler = document.querySelector('#panah-populer');
 const panahPopulerSebelumnya = document.querySelector('#panah-populer-sebelumnya');
 
 if (jalurPopuler && indikatorPopuler && panahPopuler && panahPopulerSebelumnya) {
-  const semuaBukuPopuler = Object.entries(window.dataBukuPerpustakaan).map(([idBuku, buku]) => {
+  const semuaBukuPopuler = Object.entries(window.dataBukuPerpustakaan).slice(0, 18).map(([idBuku, buku]) => {
     const tautan = document.createElement('a');
     tautan.className = 'sampul-populer tautan-detail-buku';
     tautan.href = `html/detail-buku.html?id=${encodeURIComponent(idBuku)}`;

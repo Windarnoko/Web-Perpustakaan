@@ -85,19 +85,24 @@ const sinopsisBuku = {
 
 if (buku) {
   const linkReservasi = document.querySelector('#detail-buku-reservasi');
+  const linkBaca = document.querySelector('#detail-buku-baca');
   document.querySelector('#detail-buku-simpan').dataset.bookId = idBuku;
   document.title = `${buku.judul} - Perpustakaan Kota Madiun`;
   document.querySelector('#detail-buku-sampul').src = buku.sampul;
   document.querySelector('#detail-buku-sampul').alt = `Sampul ${buku.judul}`;
   document.querySelector('#detail-buku-judul').textContent = buku.judul;
+  if (buku.fileBaca) {
+    linkBaca.href = `baca-buku.html?id=${encodeURIComponent(idBuku)}`;
+    linkBaca.hidden = false;
+  }
   linkReservasi.href = `reservasi.html?id=${encodeURIComponent(idBuku)}`;
-   document.querySelector('#detail-buku-meta').textContent =
+  document.querySelector('#detail-buku-meta').textContent =
     `${buku.pengarang} · ${buku.tahun || 'Tahun terbit belum dicantumkan'}`;
   document.querySelector('#detail-buku-sinopsis').textContent =
     sinopsisBuku[idBuku] || 'Sinopsis buku ini belum tersedia dalam katalog digital.';
 
   const tagBuku = document.querySelector('#detail-buku-tag');
-  ['Buku Cetak', buku.kategori].forEach((label) => {
+  [buku.jenis, buku.kategori].forEach((label) => {
     const tag = document.createElement('span');
     tag.textContent = label;
     tagBuku.append(tag);

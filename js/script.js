@@ -10,6 +10,7 @@ const katalogJumlah = document.querySelector('.katalog-jumlah');
 const katalogKosong = document.querySelector('.katalog-kosong');
 const parameterPencarian = new URLSearchParams(window.location.search);
 const jenisAwal = parameterPencarian.get('jenis');
+const urutkanAwal = parameterPencarian.get('urutkan');
 let tipeAktif = 'semua';
 const rentangTahun = [
   { nilai: '2020-2029', label: '2020 - 2026', min: 2020, max: 2026 },
@@ -40,6 +41,10 @@ if (parameterPencarian.has('q')) {
   katalogQuery.value = parameterPencarian.get('q');
 }
 
+if (Array.from(urutkanKatalog.options).some((opsi) => opsi.value === urutkanAwal)) {
+  urutkanKatalog.value = urutkanAwal;
+}
+
 if (katalogTabs.some((tab) => tab.dataset.tipe === jenisAwal)) {
   tipeAktif = jenisAwal;
 }
@@ -57,8 +62,9 @@ function buatKartuKatalog(idBuku, buku) {
   const artikel = document.createElement('article');
   artikel.className = 'kartu-buku item-katalog';
   artikel.dataset.id = idBuku;
-  artikel.dataset.tipe = 'buku';
+  artikel.dataset.tipe = buku.jenis === 'E-book' ? 'ebook' : 'buku';
   artikel.dataset.kategori = buku.kategori.toLocaleLowerCase('id');
+  artikel.dataset.terbaru = String(Boolean(buku.terbaru));
   artikel.dataset.tahun = buku.tahun ? String(buku.tahun) : 'tidak-dicantumkan';
   artikel.dataset.populer = String(Object.keys(window.dataBukuPerpustakaan).indexOf(idBuku) + 1);
   artikel.dataset.judul = buku.judul;
@@ -90,7 +96,10 @@ function perbaruiKatalog() {
   const kataKunci = katalogQuery.value.trim().toLocaleLowerCase('id');
   const hasil = katalogItems.filter((item) => {
     const cocokTipe = tipeAktif === 'semua' || item.dataset.tipe === tipeAktif;
-    const cocokKategori = filterKategori.value === 'semua' || item.dataset.kategori === filterKategori.value;
+    const cocokKategori = filterKategori.value === 'semua'
+      || (filterKategori.value === 'terbaru'
+        ? item.dataset.terbaru === 'true'
+        : item.dataset.kategori === filterKategori.value);
     const cocokTahun = cocokRentangTahun(item.dataset.tahun, filterTahun.value);
     const teksBuku = `${item.dataset.judul} ${item.dataset.pengarang}`.toLocaleLowerCase('id');
     return cocokTipe && cocokKategori && cocokTahun && teksBuku.includes(kataKunci);
@@ -100,6 +109,8 @@ function perbaruiKatalog() {
     hasil.sort((a, b) => a.dataset.judul.localeCompare(b.dataset.judul, 'id'));
   } else if (urutkanKatalog.value === 'judul-za') {
     hasil.sort((a, b) => b.dataset.judul.localeCompare(a.dataset.judul, 'id'));
+  } else if (urutkanKatalog.value === 'terbaru') {
+    hasil.sort((a, b) => Number(b.dataset.terbaru === 'true') - Number(a.dataset.terbaru === 'true'));
   }
 
   const totalHalaman = Math.max(1, Math.ceil(hasil.length / jumlahPerHalaman));
@@ -195,43 +206,3 @@ if (paginasi) {
 }
 
 perbaruiKatalog();
-
-document.addEventListener("DOMContentLoaded", () => {
-  const q = new URLSearchParams(window.location.search).get("q");
-  const input = document.getElementById("katalog-query");
-  if (!q || !input) return;
-
-  input.value = q;
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  input.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const input = document.getElementById("katalog-query");
-  const form = document.querySelector(".katalog-form-cari");
-  const kartu = document.querySelectorAll(".item-katalog");
-  const jumlah = document.querySelector(".katalog-jumlah");
-  const kosong = document.querySelector(".katalog-kosong");
-
-  function cari() {
-    const kata = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    let ada = 0;
-
-    kartu.forEach((k) => {
-      const teks = `${k.dataset.judul} ${k.dataset.pengarang} ${k.dataset.kategori}`.toLowerCase();
-      const cocok = kata.every((x) => teks.includes(x));
-      k.hidden = !cocok;
-      if (cocok) ada++;
-    });
-
-    jumlah.textContent = `${ada} hasil ditemukan`;
-    kosong.hidden = ada > 0;
-  }
-
-  form.addEventListener("submit", (e) => { e.preventDefault(); cari(); });
-  input.addEventListener("input", cari);
-
-  const q = new URLSearchParams(window.location.search).get("q");
-  if (q) { input.value = q; }
-  cari();
-});

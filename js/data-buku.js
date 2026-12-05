@@ -1,5 +1,7 @@
 const urlSampulBuku = (namaFile) =>
   new URL(`../image/cover/${namaFile}`, document.currentScript.src).href;
+const urlFileEbook = (namaFile) =>
+  new URL(`../buku/${encodeURIComponent(namaFile)}`, document.currentScript.src).href;
 
 window.dataBukuPerpustakaan = {
   'tokyo-zodiac': {
@@ -7,7 +9,8 @@ window.dataBukuPerpustakaan = {
     pengarang: 'Soji Shimada',
     sampul: urlSampulBuku('cover1.webp'),
     kategori: 'Misteri',
-    jenis: 'Buku Cetak'
+    jenis: 'E-book',
+    fileBaca: urlFileEbook('Soji Shimada - The Tokyo Zodiac Murders.pdf')
   },
   'good-girl-murder': {
     judul: "A Good Girl's Guide to Murder",
@@ -21,21 +24,24 @@ window.dataBukuPerpustakaan = {
     pengarang: 'Uketsu',
     sampul: urlSampulBuku('cover3.webp'),
     kategori: 'Misteri',
-    jenis: 'Buku Cetak'
+    jenis: 'E-book',
+    fileBaca: urlFileEbook('Teka Teki Gambar Aneh - Uketsu.pdf')
   },
   'kasus-honjin': {
     judul: 'Kasus Pembunuhan Honjin',
     pengarang: 'Seishi Yokomizo',
     sampul: urlSampulBuku('cover4.webp'),
     kategori: 'Misteri',
-    jenis: 'Buku Cetak'
+    jenis: 'E-book',
+    fileBaca: urlFileEbook('Seishi Yokomizo - Kasus Pembunuhan Honjin.pdf')
   },
   'petaka-inugami': {
     judul: 'Petaka Keluarga Inugami',
     pengarang: 'Seishi Yokomizo',
     sampul: urlSampulBuku('cover5.webp'),
     kategori: 'Misteri',
-    jenis: 'Buku Cetak'
+    jenis: 'E-book',
+    fileBaca: urlFileEbook('Seishi Yokomizo - Petaka Keluarga Inugami.pdf')
   },
   'hantu-rumah-kos': {
     judul: 'Hantu di Rumah Kos',
@@ -49,21 +55,24 @@ window.dataBukuPerpustakaan = {
     pengarang: 'Abdul Rasyid B Damanik',
     sampul: urlSampulBuku('baru1.webp'),
     kategori: 'Fiksi',
-    jenis: 'Buku Cetak'
+    jenis: 'Buku Cetak',
+    terbaru: true
   },
   'kiri-sampai-sini': {
     judul: 'Kiri Sampai Sini',
     pengarang: 'Faroq Zamzami',
     sampul: urlSampulBuku('baru3.webp'),
     kategori: 'Fiksi',
-    jenis: 'Buku Cetak'
+    jenis: 'Buku Cetak',
+    terbaru: true
   },
   pulang: {
     judul: 'Pulang',
     pengarang: 'Tere Liye',
     sampul: urlSampulBuku('baru2.webp'),
     kategori: 'Fiksi',
-    jenis: 'Buku Cetak'
+    jenis: 'Buku Cetak',
+    terbaru: true
   },
   'asterwood': {
     judul: 'Asterwood',
