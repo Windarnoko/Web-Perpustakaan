@@ -70,7 +70,7 @@
   outline-offset: 2px;
 }
 
-/* Tautan pencarian populer */
+/* Rekomendasi pencarian */
 .populer {
   font-size: 11px;
   display: flex;
@@ -78,10 +78,23 @@
   align-items: center;
 }
 
-.populer a {
+.populer a,
+.populer button {
   background-color: #e3dddd;
   padding: 4px 12px;
   border-radius: 8px;
+}
+
+.populer button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.populer button:focus-visible {
+  outline: 2px solid #2b5797;
+  outline-offset: 2px;
 }
 
 .hero-kanan {

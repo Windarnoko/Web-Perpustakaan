@@ -146,10 +146,6 @@ katalogForm.addEventListener('submit', (event) => {
   perbaruiKatalog();
 });
 
-katalogQuery.addEventListener('input', () => {
-  halamanAktif = 1;
-  perbaruiKatalog();
-});
 filterKategori.addEventListener('change', () => {
   halamanAktif = 1;
   perbaruiKatalog();
@@ -178,15 +174,8 @@ katalogTabs.forEach((tab) => {
 
 document.querySelectorAll('.katalog-rekomendasi button').forEach((button) => {
   button.addEventListener('click', () => {
-    if (button.dataset.kategori) {
-      filterKategori.value = button.dataset.kategori;
-      katalogQuery.value = '';
-    } else {
-      filterKategori.value = 'semua';
-      katalogQuery.value = button.dataset.query;
-    }
-    halamanAktif = 1;
-    perbaruiKatalog();
+    katalogQuery.value = button.dataset.query;
+    katalogQuery.focus();
   });
 });
 

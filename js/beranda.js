@@ -3,6 +3,16 @@ const indikatorPopuler = document.querySelector('#indikator-populer');
 const panahPopuler = document.querySelector('#panah-populer');
 const panahPopulerSebelumnya = document.querySelector('#panah-populer-sebelumnya');
 
+const inputPencarianBeranda = document.querySelector('#pencarian-beranda');
+if (inputPencarianBeranda) {
+  document.querySelectorAll('.populer [data-query]').forEach((rekomendasi) => {
+    rekomendasi.addEventListener('click', () => {
+      inputPencarianBeranda.value = rekomendasi.dataset.query;
+      inputPencarianBeranda.focus();
+    });
+  });
+}
+
 if (jalurPopuler && indikatorPopuler && panahPopuler && panahPopulerSebelumnya) {
   const semuaBukuPopuler = Object.entries(window.dataBukuPerpustakaan).slice(0, 18).map(([idBuku, buku]) => {
     const tautan = document.createElement('a');
