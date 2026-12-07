@@ -126,12 +126,6 @@
   border: 0;
 }
 
-.pratinjau-peta span {
-  padding: 10px 16px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .foto-lokasi:hover .pratinjau-peta,
 .foto-lokasi:focus-within .pratinjau-peta {
   opacity: 1;
