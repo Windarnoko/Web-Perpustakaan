@@ -281,6 +281,11 @@ a.kartu-kecil {
   border-radius: 10px;
 }
 
+.badge-buka.tutup {
+  background-color: #e5e5e5;
+  color: #666666;
+}
+
 .reservasi {
   text-align: center;
   color: #555555;

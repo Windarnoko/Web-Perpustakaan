@@ -97,3 +97,50 @@ if (jalurPopuler && indikatorPopuler && panahPopuler && panahPopulerSebelumnya) 
 
   bangunHalamanPopuler();
 }
+
+const badgeBuka = document.querySelector('.badge-buka');
+const kartuJadwal = Array.from(document.querySelectorAll('.kotak-jadwal'));
+
+if (badgeBuka && kartuJadwal.length > 0) {
+  const formatWaktuWib = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jakarta',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+
+  function perbaruiStatusOperasional() {
+    const bagianWaktu = formatWaktuWib.formatToParts(new Date());
+    const hari = bagianWaktu.find((bagian) => bagian.type === 'weekday').value;
+    const jam = Number(bagianWaktu.find((bagian) => bagian.type === 'hour').value);
+    const menit = Number(bagianWaktu.find((bagian) => bagian.type === 'minute').value);
+    const waktuSekarang = jam * 60 + menit;
+    let kelompokHari;
+    let sedangBuka = false;
+
+    if (['Mon', 'Tue', 'Wed', 'Thu'].includes(hari)) {
+      kelompokHari = 'senin-kamis';
+      sedangBuka = waktuSekarang >= 450 && waktuSekarang < 930;
+    } else if (hari === 'Fri') {
+      kelompokHari = 'jumat';
+      sedangBuka = (waktuSekarang >= 450 && waktuSekarang < 660)
+        || (waktuSekarang >= 780 && waktuSekarang < 840);
+    } else {
+      kelompokHari = 'akhir-pekan';
+      sedangBuka = waktuSekarang >= 480 && waktuSekarang < 900;
+    }
+
+    const kartuHariIni = kartuJadwal.find((kartu) => kartu.dataset.hari === kelompokHari);
+    kartuJadwal.forEach((kartu) => {
+      kartu.classList.toggle('biru-tua', sedangBuka && kartu === kartuHariIni);
+    });
+
+    const teksStatus = sedangBuka ? '● Buka sekarang' : 'Tutup';
+    if (badgeBuka.textContent !== teksStatus) badgeBuka.textContent = teksStatus;
+    badgeBuka.classList.toggle('tutup', !sedangBuka);
+  }
+
+  perbaruiStatusOperasional();
+  window.setInterval(perbaruiStatusOperasional, 60_000);
+}
